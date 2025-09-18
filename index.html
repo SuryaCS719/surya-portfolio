@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Surya Valavala | Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Surya Valavala, software engineer focused on distributed systems, backend platforms, and AI-driven developer tooling."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #06090f;
+        --bg-alt: rgba(15, 23, 42, 0.65);
+        --card: rgba(18, 29, 45, 0.82);
+        --text: #f8fafc;
+        --muted: #cbd5f5;
+        --accent: #5eead4;
+        --accent-strong: #2dd4bf;
+        --border: rgba(148, 163, 184, 0.25);
+        --shadow: 0 32px 80px -40px rgba(15, 118, 110, 0.7);
+        --glass: rgba(148, 163, 184, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 10% 20%, rgba(45, 212, 191, 0.12), transparent 35%),
+          radial-gradient(circle at 90% 20%, rgba(94, 234, 212, 0.08), transparent 38%),
+          radial-gradient(circle at 50% 100%, rgba(14, 116, 144, 0.16), transparent 55%),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(24px);
+        background: rgba(6, 9, 15, 0.82);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 18px clamp(16px, 4vw, 40px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .brand {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.05rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: clamp(14px, 3vw, 28px);
+        font-size: 0.95rem;
+      }
+
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: clamp(48px, 10vw, 110px) clamp(16px, 4vw, 40px);
+        display: grid;
+        gap: clamp(64px, 10vw, 120px);
+      }
+
+      section {
+        display: grid;
+        gap: clamp(26px, 5vw, 52px);
+        scroll-margin-top: 120px;
+      }
+
+      .tag {
+        display: inline-flex;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(94, 234, 212, 0.35);
+        background: rgba(45, 212, 191, 0.12);
+        color: var(--accent);
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+      }
+
+      .hero {
+        display: grid;
+        gap: clamp(24px, 4vw, 36px);
+        padding-top: clamp(12px, 4vw, 32px);
+        margin-bottom: clamp(48px, 10vw, 80px);
+      }
+
+      .hero h1 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(2.8rem, 6vw, 3.9rem);
+        line-height: 1.1;
+        margin: 0;
+      }
+
+      .hero p {
+        max-width: 680px;
+        font-size: clamp(1.02rem, 2.9vw, 1.18rem);
+        color: var(--muted);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 20px;
+        border-radius: 14px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+        color: #042c27;
+        box-shadow: var(--shadow);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px) scale(1.01);
+      }
+
+      .btn-secondary {
+        border-color: rgba(94, 234, 212, 0.3);
+        background: rgba(15, 23, 42, 0.45);
+        color: var(--muted);
+      }
+
+      .btn-secondary:hover {
+        transform: translateY(-1px);
+        border-color: rgba(94, 234, 212, 0.55);
+        color: #e2e8f0;
+      }
+
+      .cards-grid {
+        display: grid;
+        gap: clamp(20px, 4vw, 32px);
+      }
+
+      @media (min-width: 900px) {
+        .cards-grid.two-col {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .cards-grid.three-col {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .card {
+        padding: clamp(24px, 4vw, 32px);
+        border-radius: 22px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        backdrop-filter: blur(26px);
+        display: grid;
+        gap: 18px;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: -20% -40% 40% 40%;
+        background: radial-gradient(circle, rgba(94, 234, 212, 0.16), transparent 70%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(94, 234, 212, 0.45);
+        box-shadow: 0 30px 60px -40px rgba(45, 212, 191, 0.4);
+      }
+
+      .card:hover::after {
+        opacity: 1;
+      }
+
+      .card h3 {
+        margin: 0;
+        font-size: 1.18rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .card .meta {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: rgba(226, 232, 240, 0.9);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .impact,
+      .inline {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .impact li {
+        position: relative;
+        padding-left: 18px;
+      }
+
+      .impact li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 10px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(94, 234, 212, 0.8);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .chip {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.12);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+      }
+
+      .section-title {
+        font-size: clamp(1.6rem, 4vw, 2.3rem);
+        font-family: "Space Grotesk", sans-serif;
+        margin: 0;
+      }
+
+      .section-lede {
+        max-width: 720px;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: clamp(32px, 6vw, 48px) clamp(16px, 4vw, 36px);
+        background: rgba(6, 9, 15, 0.88);
+        backdrop-filter: blur(22px);
+      }
+
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      .callout {
+        padding: clamp(28px, 5vw, 36px);
+        border-radius: 24px;
+        background: linear-gradient(135deg, rgba(45, 212, 191, 0.12), rgba(59, 130, 246, 0.1));
+        border: 1px solid rgba(94, 234, 212, 0.25);
+        display: grid;
+        gap: 16px;
+      }
+
+      .back-to-top {
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        padding: 12px;
+        border-radius: 14px;
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid rgba(94, 234, 212, 0.3);
+        color: var(--muted);
+        font-size: 0.9rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        backdrop-filter: blur(12px);
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+
+      .back-to-top:hover {
+        transform: translateY(-2px);
+        border-color: rgba(94, 234, 212, 0.55);
+      }
+
+      @media (max-width: 720px) {
+        .nav-links {
+          display: none;
+        }
+        .card {
+          padding: 22px;
+        }
+        .hero-actions {
+          width: 100%;
+        }
+        .btn {
+          justify-content: center;
+          flex: 1 1 100%;
+        }
+        .back-to-top {
+          bottom: 18px;
+          right: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="nav">
+        <a class="brand" href="#top">Surya Valavala</a>
+        <div class="nav-links" id="nav-links"></div>
+      </nav>
+    </header>
+    <main id="top">
+      <div id="root"></div>
+    </main>
+    <footer>
+      <div class="footer-inner">
+        <strong>Surya Valavala</strong>
+        <div class="footer-links">
+          <span>California, USA</span>
+        </div>
+        <small>© <span id="year"></span> Surya Valavala. All rights reserved.</small>
+      </div>
+    </footer>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+      const navLinks = [
+        { href: '#about', label: 'About' },
+        { href: '#experience', label: 'Experience' },
+        { href: '#projects', label: 'Projects' },
+        { href: '#skills', label: 'Technical Expertise' },
+        { href: '#recognition', label: 'Honors' },
+        { href: '#contact', label: 'Connect' },
+      ];
+
+      const heroActions = [
+        { label: 'Download Resume', href: 'Surya_Valavala_SWE.pdf', variant: 'primary', props: { download: true } },
+        { label: 'Connect on LinkedIn', href: 'https://www.linkedin.com/in/suryakiranvalavala/', variant: 'secondary', props: { target: '_blank', rel: 'noreferrer' } },
+        { label: 'View GitHub', href: 'https://github.com/SuryaCS719', variant: 'secondary', props: { target: '_blank', rel: 'noreferrer' } },
+        { label: 'Email Me', href: 'mailto:suryakiran0709@gmail.com', variant: 'secondary', props: {} },
+      ];
+
+      const focusAreas = [
+        'Distributed systems reliability and migration tooling',
+        'AI assistants that pair LLMs with production SRE workflows',
+        'Developer experience platforms for safe, high-velocity shipping',
+      ];
+
+      const education = [
+        {
+          institution: 'University of California, Santa Cruz',
+          detail: 'M.S. Computer Science · Sept 2024 – Dec 2025 · Santa Cruz, CA · GPA 4.0/4.0',
+        },
+        {
+          institution: 'Gandhi Institute of Technology & Management',
+          detail: 'B.Tech Computer Science · Aug 2020 – Apr 2024 · Hyderabad, India · CGPA 9.36/10 (3.98/4.0)',
+        },
+      ];
+
+      const experiences = [
+        {
+          timeframe: 'Jun 2025 – Sept 2025 · San Jose, CA',
+          role: 'Software Engineer Intern',
+          company: 'Temporal Technologies',
+          impact: [
+            'Built an automated recovery system for namespace migrations with Slack approvals and idempotent failover logic, shrinking MTTR from hours to minutes.',
+            'Enhanced observability using metrics dashboards and failure-pattern detection, reducing alert noise by 70% and enabling proactive fixes.',
+            'Architected a Go-based batching framework for cross-cluster namespace migrations, classifying workloads as heavy/light and cutting large deployments by 40%.',
+            'Delivered production-ready migration tooling with automated approvals and workflow integration, reducing operator overhead during rollouts.',
+            'Built the OCLD AI Agent—Temporal’s Slack + OpenAI copilot—so engineers can quickly retrieve the right operational commands without scanning help menus.',
+          ],
+          chips: ['Go', 'Temporal SDK', 'gRPC', 'OpenAI APIs', 'Slack Platform'],
+        },
+        {
+          timeframe: 'Sept 2024 – Apr 2025 · Santa Cruz, CA',
+          role: 'Teaching Assistant',
+          company: 'UC Santa Cruz (CSE101)',
+          summary: 'Led labs for 300+ CS students, covering C++ data structures, debugging, and complexity analysis while elevating academic integrity workflows.',
+          chips: ['C++', 'Python', 'Flask', 'Netlify'],
+        },
+        {
+          timeframe: 'Jul 2023 – Sept 2023 · Hyderabad, India',
+          role: 'Software Engineer Intern',
+          company: 'CodeClause',
+          summary: 'Maintained Node.js/Express services with MongoDB, hardened authentication, and introduced API observability to reduce debugging turnaround.',
+          chips: ['Node.js', 'Express', 'MongoDB', 'Docker'],
+        },
+        {
+          timeframe: 'Apr 2023 – Jun 2023 · Hyderabad, India',
+          role: 'Software Engineering Intern',
+          company: 'Phoenix Global',
+          summary: 'Delivered backend APIs and React components to improve latency and automated Docker-based CI/CD pipelines that cut release errors by 30%.',
+          chips: ['React', 'PostgreSQL', 'CI/CD', 'Docker'],
+        },
+      ];
+
+      const projects = [
+        {
+          meta: 'Go · gRPC · Raft · Docker',
+          title: 'FastStore Distributed File System',
+          description: 'Lightweight distributed file system using Raft-backed metadata consensus, consistent hashing, and replication to retain 85% of local disk throughput.',
+          href: 'https://github.com/SuryaCS719/FastStore-go',
+        },
+        {
+          meta: 'React · Node.js · Stripe · MongoDB',
+          title: 'LearnNexis Ed-Tech Platform',
+          description: 'Full-stack learning marketplace with course authoring, secure payments, and responsive dashboards for instructors and students.',
+          href: 'https://learn-nexis-surya-gitam.vercel.app/',
+        },
+        {
+          meta: 'Python · Netlify · Automation',
+          title: 'MOSS Web Dashboard',
+          description: 'Automated similarity-report dashboards with search, filtering, and one-click Netlify deployments for academic integrity teams.',
+          href: 'https://github.com/SuryaCS719/moss_web',
+        },
+      ];
+
+      const skills = {
+        languages: ['Go · C++ · Python · JavaScript · SQL', 'Node.js · React · Express · Asyncio'],
+        platforms: [
+          'gRPC · Protocol Buffers · Temporal SDK · Raft',
+          'AWS (EC2, S3) · PostgreSQL · MongoDB',
+          'Git · CI/CD · Docker · Kubernetes',
+        ],
+      };
+
+      const honors = [
+        {
+          title: 'ACM GITAM Codenova 2022',
+          description: '1st place in a university-wide competitive programming event with 300+ participants.',
+        },
+        {
+          title: 'Star Intern · Phoenix Global',
+          description: 'Recognized for driving impactful backend upgrades and cross-functional collaboration.',
+        },
+        {
+          title: 'Merit Scholarship · GITAM University',
+          description: 'Full tuition scholarship for consistently ranking in the top 1% of the CSE program.',
+        },
+      ];
+
+      const Section = ({ id, title, lede, children }) => (
+        <section id={id}>
+          <div>
+            <h2 className="section-title">{title}</h2>
+            {lede && <p className="section-lede">{lede}</p>}
+          </div>
+          {children}
+        </section>
+      );
+
+      const Card = ({ children, meta, title, href }) => (
+        <article className="card">
+          {meta && <span className="meta">{meta}</span>}
+          {title && (
+            href ? (
+              <h3>
+                <a href={href} target="_blank" rel="noreferrer">
+                  {title}
+                </a>
+              </h3>
+            ) : (
+              <h3>{title}</h3>
+            )
+          )}
+          {children}
+        </article>
+      );
+
+      const Hero = () => (
+        <section className="hero">
+          <span className="tag">Software Engineer • AI & Distributed Systems</span>
+          <h1>Engineering resilient platforms and AI assistants for high-velocity teams.</h1>
+          <p>
+            I’m Surya Valavala, a computer science graduate student at UC Santa Cruz and former Temporal Technologies intern.
+            I build backend systems, workflow automation, and AI copilots that de-risk operations and unlock developer velocity.
+          </p>
+          <div className="hero-actions">
+            {heroActions.map(({ label, href, variant, props }) => (
+              <a key={label} className={`btn btn-${variant}`} href={href} {...props}>
+                {label}
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+
+      const About = () => (
+        <Section
+          id="about"
+          title="About"
+          lede="Currently pursuing my M.S. in Computer Science at UC Santa Cruz while exploring hands-on AI capabilities that augment developer workflows. My experience spans distributed systems, workflow orchestration, and full-stack product work in fast-paced startup environments."
+        >
+          <div className="cards-grid two-col">
+            <Card title="Focus Areas">
+              <ul className="impact">
+                {focusAreas.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Card>
+            <Card title="Education">
+              {education.map(({ institution, detail }) => (
+                <div key={institution}>
+                  <h3>{institution}</h3>
+                  <p>{detail}</p>
+                </div>
+              ))}
+            </Card>
+          </div>
+        </Section>
+      );
+
+      const Experience = () => (
+        <Section id="experience" title="Experience" lede="Building reliable, observable systems and teaching large-scale CS courses.">
+          <div className="cards-grid">
+            {experiences.map(({ timeframe, role, company, impact, summary, chips }) => (
+              <Card key={`${company}-${timeframe}`}>
+                <div className="meta">{timeframe}</div>
+                <h3>
+                  {role} · {company}
+                </h3>
+                {impact ? (
+                  <ul className="impact">
+                    {impact.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>{summary}</p>
+                )}
+                <div className="chips">
+                  {chips.map((chip) => (
+                    <span key={chip} className="chip">
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+              </Card>
+            ))}
+          </div>
+        </Section>
+      );
+
+      const Projects = () => (
+        <Section
+          id="projects"
+          title="Highlighted Projects"
+          lede="Selected work that blends distributed systems, AI, and developer tooling. Explore the rest on GitHub."
+        >
+          <div className="cards-grid three-col">
+            {projects.map((project) => (
+              <Card key={project.title} meta={project.meta} title={project.title} href={project.href}>
+                <p>{project.description}</p>
+              </Card>
+            ))}
+          </div>
+        </Section>
+      );
+
+      const Skills = () => (
+        <Section
+          id="skills"
+          title="Technical Expertise"
+          lede="Core languages, frameworks, and platforms I apply to build resilient, scalable systems."
+        >
+          <div className="cards-grid two-col">
+            <Card title="Languages & Frameworks">
+              <ul className="inline">
+                {skills.languages.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </Card>
+            <Card title="Platforms & Tooling">
+              <ul className="inline">
+                {skills.platforms.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </Card>
+          </div>
+        </Section>
+      );
+
+      const Honors = () => (
+        <Section
+          id="recognition"
+          title="Honors & Awards"
+          lede="Selected distinctions acknowledging technical excellence and collaborative impact."
+        >
+          <div className="cards-grid two-col">
+            {honors.map(({ title, description }) => (
+              <Card key={title} title={title}>
+                <p>{description}</p>
+              </Card>
+            ))}
+          </div>
+        </Section>
+      );
+
+      const Connect = () => (
+        <Section id="contact" title="Connect">
+          <div className="callout">
+            <p className="section-lede">
+              I’m especially interested in teams solving reliability, developer experience, and AI-assist challenges at scale.
+              Reach out using the links above and I’ll respond quickly.
+            </p>
+          </div>
+        </Section>
+      );
+
+      const BackToTop = () => (
+        <button
+          className="back-to-top"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          type="button"
+        >
+          ↑ Back to top
+        </button>
+      );
+
+      const App = () => (
+        <>
+          <Hero />
+          <About />
+          <Experience />
+          <Projects />
+          <Skills />
+          <Honors />
+          <Connect />
+          <BackToTop />
+        </>
+      );
+
+      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+      const navContainer = document.getElementById('nav-links');
+      navContainer.innerHTML = navLinks
+        .map(({ href, label }) => `<a href="${href}">${label}</a>`)
+        .join('');
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
